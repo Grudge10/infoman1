@@ -27,21 +27,7 @@
 
 ## 2. Relational Design and Normalization
 
-```text
-owner (id PK, name, phone)
-  | 1
-  |
-  | 0..*
-pet (id PK, microchip_number UNIQUE NOT NULL, name NOT NULL, species NOT NULL, breed, owner_id FK NULL)
-  | 1
-  |
-  | 0..*
-appointment (id PK, appointment_date NOT NULL, reason NOT NULL, fee DECIMAL(8,2) CHECK >= 0, pet_id FK NOT NULL, vet_id FK NOT NULL)
-  | 0..*
-  |
-  | 1
-veterinarian (id PK, name NOT NULL, specialty)
-```
+![Vet Clinic Week 13 ERD](erd.png)
 
 - **Data Types & Constraints:** The `owner`, `veterinarian`, `pet` and `appointment` tables are using `InnoDB`. Each has a primary key of `BIGINT AUTO_INCREMENT`. Columns are limited by using `VARCHAR` data types. `appointment_date` uses `DATE`, `fee` uses `DECIMAL(8,2)`. Fields that are required have `NOT NULL`. There is a `UNIQUE` constraint on `microchip_number` in the `pet` table. The `fee` column in the `appointment` table has a constraint to ensure it cannot be less than `0.00`. `owner_id` in the `pet` table is optional as the pet can exist without an owner. The `appointment` table has `NOT NULL` constraints for `pet_id` and `vet_id`.
 - **Functional Dependencies & Anomalies Avoided:** There is a functional dependency between `id` and `name`, `phone` in the `owner` table. There is also a functional dependency between `id` and `microchip_number`, `name`, `species`, `breed` and `owner_id` in the `pet` table. If we had stored the owner's phone number in either the `pet` or `appointment` table this would cause duplication as Maria Santos's phone number would appear in every row. This could also cause an update anomaly if her phone number changed. By having a foreign key in the `pet` table we only store her phone number once. Duplicate `owner_id` in the `pet` table is expected as it is a foreign key.
