@@ -7,7 +7,7 @@
 | Deliverable | INFOMAN1 File / Path | Linked Source / Evidence | Status |
 |---|---|---|---|
 | Final submission & limitations | [`submission.md`](submission.md) | `webdev2` branch `finals` (`docs/week18/submission.md`) | Ready (`<PENDING_UNLISTED_YOUTUBE_URL>`) |
-| Final defense rationale & ERD | [`lecture.md`](lecture.md) | `week14/transactions.sql`, `week16/verification.sql` | Ready (awaiting video timestamps) |
+| Final defense rationale & ERD | [`erd.png`](erd.png), [`lecture.md`](lecture.md) | `week14/transactions.sql`, `week16/verification.sql` | Ready (awaiting video timestamps) |
 | Consolidated SQL & config release | [`release/`](release/) (`01_schema.sql`–`04_access_control.sql`, `backup.sql`, `application-example.properties`) | Matches `webdev2` `finals` JPA schema (`ddl-auto=validate`) | Complete |
 | Setup & safe restore runbook | [`setup.md`](setup.md) | Reproduces clean DB install & separate restore | Complete |
 | Test matrix & evidence | [`test_matrix.md`](test_matrix.md), [`evidence/`](evidence/) | SQL constraints, savepoints, grants, restore, `18/18` verify | Complete |
@@ -16,7 +16,7 @@
 
 | Requirement | Code / Database Artifact | Document / Evidence | Video Timestamp |
 |---|---|---|---|
-| Relational schema, 3NF, keys, `CHECK` constraints & ERD | `release/01_schema.sql`, `02_seed.sql` | [`lecture.md`](lecture.md), [`evidence/verification_output.txt`](evidence/verification_output.txt) | `<PENDING_TIMESTAMP>` |
+| Relational schema, 3NF, keys, `CHECK` constraints & ERD | `release/01_schema.sql`, `02_seed.sql` | [`erd.png`](erd.png), [`lecture.md`](lecture.md), [`evidence/verification_output.txt`](evidence/verification_output.txt) | `<PENDING_TIMESTAMP>` |
 | Live joined report view, cardinality & `ON` vs `WHERE` | `pet_appointment_report` (`release/03_views.sql`) | `week16/verification.sql`, [`evidence/verification_output.txt`](evidence/verification_output.txt) | `<PENDING_TIMESTAMP>` |
 | Two-resource persisted CRUD & `409` delete policy | `webdev2` (`PetController`, `OwnerController`, `OwnerService.delete`) | [`submission.md`](submission.md), `../week14/evidence/crud_and_rollback_output.txt` | `<PENDING_TIMESTAMP>` |
 | Atomic booking commit, post-write rollback & `SAVEPOINT` | `AppointmentService.bookAppointment`, `week14/transactions.sql` | [`evidence/sql_transactions_output.txt`](evidence/sql_transactions_output.txt), `FIN-05`/`FIN-06` | `<PENDING_TIMESTAMP>` |
