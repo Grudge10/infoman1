@@ -4,7 +4,7 @@
 **INFOMAN1 Folder:** `week18/`  
 **Linked WEBDEV2 Branch:** `finals`  
 
-## 1. Relational Schema, Functional Dependencies, and Normalization (`<01:30>`)
+## 1. Relational Schema, Functional Dependencies, and Normalization (`01:18`)
 
 ![Vet Clinic Final ERD](erd.png)
 
@@ -14,19 +14,19 @@ Functional Dependencies & 3NF: `owner.id -> name, phone` and `pet.id -> microchi
 
 Constraints: `pet` has a `UNIQUE` constraint on `microchip_number`. `appointment` has a `CHECK` constraint to enforce `fee >= 0.00` (`chk_appointment_fee`). `veterinarian` has a `CHECK` constraint to enforce `available_slots >= 0` (`chk_vet_available_slots`). An appointment cannot be made twice on the same day for the same pet; this is enforced by a `UNIQUE` constraint on `pet_id` and `appointment_date` in MySQL and Java (`uq_appointment_pet_date`) (`week18/evidence/verification_output.txt`).
 
-## 2. Live SQL View, Join Cardinality, and `EXPLAIN` (`<03:00>`)
+## 2. Live SQL View, Join Cardinality, and `EXPLAIN` (`08:04`)
 
 The view `pet_appointment_report` (`week18/release/03_views.sql`) performs an `INNER JOIN` of `appointment`, `pet`, and `veterinarian`, and a `LEFT JOIN` of `owner` (`SQL SECURITY DEFINER`). If we update records in the underlying tables (`pet`/`owner`), we can see these changes instantly in this view. In `week16/verification.sql`, we determined the join cardinality (one-to-many). We also showed that including the condition `a.fee >= 700.00` in a `LEFT JOIN` ensures owners with zero matching results are shown (Elena Cruz with `0` appointments), whereas putting the condition `a.fee >= 700.00` in the `WHERE` clause makes it an `INNER JOIN`, meaning that Elena will be excluded (`week18/evidence/verification_output.txt`).
 
 `EXPLAIN` shows that we are using indexes with `fk_pet_owner` (`ref`, covering index) and `uq_appointment_pet_date` (`ref`). However, due to the small size of seed data (`3` rows), `owner` is scanned with `ALL`.
 
-## 3. Atomic Workflow, Rollback, Savepoints, and Concurrency (`<05:00>`)
+## 3. Atomic Workflow, Rollback, Savepoints, and Concurrency (`06:16`–`07:36`)
 
 In `week14/transactions.sql` and `AppointmentService.bookAppointment` (`@Transactional`), we check and decrement `available_slots` of the vet based on `id` (`:id`) and `available_slots` (`available_slots > 0`). However, if any error occurs after this change (i.e., `chk_appointment_fee` with `ERROR 3819`, or invalid `petId` `999999`, or duplicate `(pet_id, appointment_date)` in `Week16MysqlTransactionTests`), `available_slots` will be rolled back so that there are no partial commits.
 
 In `week14/transactions.sql`, we can verify savepoints were used in Case 3 (`week18/evidence/sql_transactions_output.txt`). Rolling back to the savepoint `after_slot_lock` only rolled back the `Temporary Booking`, but did not revert Dr. Ramos's available slots to `3` (it was still `2` within the transaction). However, the final rollback reverted Dr. Ramos's available slots to `3`. By checking `available_slots > 0` and only allowing an update if it affects one row (`ROW_COUNT() = 1` / `changed == 1`), we avoid concurrent requests exceeding the last available slot.
 
-## 4. Least-Privilege Access Control, Backup/Restore, and Individual Diagnosis (`<07:00>–<09:00>`)
+## 4. Least-Privilege Access Control, Backup/Restore, and Individual Diagnosis (`08:37`–`10:29`)
 
 `vetclinic_app@localhost` has `SELECT`, `INSERT`, `UPDATE`, and `DELETE` permissions (`ddl-auto` set to `validate`). A `CREATE TABLE` command produces `ERROR 1142`. `vetclinic_report@localhost` has `SELECT` access to `pet_appointment_report` only. Trying to `SELECT` on the `owner` table produces `ERROR 1142`. After removing `SELECT` grants (`REVOKE`), `ERROR 1044` occurs. Re-granting `SELECT` (`GRANT`) remedies the issue (`week18/evidence/mysql_privileges_output.txt`).
 

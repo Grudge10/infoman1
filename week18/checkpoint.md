@@ -18,6 +18,7 @@
 | F5 (Week 17) | Consolidated `release/`, `backup.sql`, restore to `vetclinic_f5_restore`, packaged JAR UAT | `week17/` | `week17` |
 | Week 18 | Complete `week18/` release bundle, setup guide, test matrix, defense notes, readiness audit & evidence | `week18/` | `finals` |
 
-## Pending Manual Step Before Final Moodle Submission
+## Walkthrough Recording & Final Submission Status
 
-1. Record the screen walkthrough covering the sequence in the Week 18 guide, upload as Unlisted on YouTube, verify signed-out playback, and replace the `<PENDING_*>` placeholders in [`submission.md`](submission.md), [`lecture.md`](lecture.md), and [`readiness.md`](readiness.md) before clicking final submit in Moodle.
+- **Unlisted YouTube Walkthrough:** https://youtu.be/oA07gunljow (10:30 combined WEBDEV2 + INFOMAN1 demo, verified playback & clear audio)
+- **Status:** Complete — all timestamps and links updated in [`submission.md`](submission.md), [`lecture.md`](lecture.md), and [`readiness.md`](readiness.md) and ready for final Moodle submission.
